@@ -80,6 +80,7 @@ USER root
 # Security (EPMCDME-17776, EPMCDME-17777, EPMCDME-17778, EPMCDME-17779): pin libgssapi-krb5-2/libk5crypto3/
 # libkrb5-3/libkrb5support0 to 1.21.3-5+deb13u2 (14 krb5 CVEs); openssl pins bumped to 3.5.9-1~deb13u1
 # because the previous 3.5.7-1~deb13u3 pin is older than the current archive and fails with "Packages were downgraded"
+# Security (EPMCDME-17928): pin libzstd1 to 1.5.7+dfsg-1+deb13u1
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
@@ -92,6 +93,7 @@ RUN apt-get update && apt-get upgrade -y && \
         libk5crypto3=1.21.3-5+deb13u2 \
         libkrb5-3=1.21.3-5+deb13u2 \
         libkrb5support0=1.21.3-5+deb13u2 \
+        libzstd1=1.5.7+dfsg-1+deb13u1 \
         # Core utilities
         wget \
         curl \
