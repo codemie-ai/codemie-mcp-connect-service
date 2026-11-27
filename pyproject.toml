@@ -16,7 +16,7 @@ fastapi = "^0.134.0"  # Security (EPMCDME-12876): >=0.134.0 removes starlette<1.
 uvicorn = {version = "^0.38.0", extras = ["standard"]}
 pydantic = "^2.12.0"
 mcp = "1.30.0"  # Security (EPMCDME-13569): pin >=1.28.1 to fix CVE-2026-52869, CVE-2026-52870, CVE-2026-59950 (mcp High/High vuln)
-urllib3 = "^2.7.0"
+urllib3 = "^2.8.0"  # Security (EPMCDME-15476): pin >=2.8.0 to fix CVE-2026-97687, CVE-2026-97689 (GHSA-8988-9cw3-xx77, GHSA-vxq7-64xx-v4gw, urllib3 High vuln)
 python-dotenv = "^1.2.1"
 python-json-logger = "^4.0.0"
 botocore = "^1.42.3"
