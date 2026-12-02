@@ -237,8 +237,9 @@ RUN mkdir -p /codemie/additional-tools && \
 WORKDIR /codemie/additional-tools/fetch-mcp
 RUN npm pkg set 'overrides.picomatch'='>=4.0.4' && \
     rm -f package-lock.json
+# Security (EPMCDME-18209, EPMCDME-18210): --omit=dev skips the bundled Go tsc (stdlib/x-text CVEs); not needed at runtime
 RUN --mount=type=cache,target=/root/.npm \
-    npm install
+    npm install --omit=dev
 
 # Copy GitHub MCP Server binary from build stage
 COPY --from=github-mcp-build /bin/github-mcp-server /codemie/additional-tools/github-mcp-server/github-mcp-server
