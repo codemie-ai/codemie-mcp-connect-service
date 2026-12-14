@@ -161,7 +161,7 @@ RUN mkdir -p /tmp/be-fix && \
     rm -rf /tmp/be-fix
 
 # Install Maven
-ENV MAVEN_VERSION=3.10.2
+ENV MAVEN_VERSION=3.10.3
 ENV MAVEN_HOME=/opt/apache-maven-${MAVEN_VERSION}
 
 RUN curl -Lso "/tmp/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
